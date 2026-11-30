@@ -266,11 +266,29 @@ print("전체 평균", s["평균"], "/ 흔들림", s["흔들림"])
 
 # TODO ② 주간·야간으로 나눠 각각 찍으세요
 for line in ("주간", "야간"):
-len([row for row in rows if row[6] == "주간"])
-print()
+    values = [float(row[1]) for row in rows if row[6] == line]
+    s = stat(values)
+    print(line, "평균", s["평균"], "흔들림", s["흔들림"])
 # TODO ③ 줄 수 검산과, 이름을 잘못 적었을 때의 줄 수를 찍으세요
-# TODO ④ result 정상·이상으로도 나눠 찍으세요
+주간_줄수 = len([row for row in rows if row[6] == "주간"])
+야간_줄수 = len([row for row in rows if row[6] == "야간"])
+print(len([row for row in rows if row[6] == "주 간"]))
 
+print(주간_줄수, 야간_줄수)
+
+
+# TODO ④ result 정상·이상으로도 나눠 찍으세요
+for line in ("정상", "이상"):
+    values = [float(row[1]) for row in rows if row[7] == line]
+    t = stat(values)
+    print(
+        line,
+        str(len(values)) + "건",
+        "평균",
+        t["평균"],
+        "흔들림",
+        round(t["흔들림"], 2),
+    )
 
 
 # =====================================================================
@@ -315,8 +333,22 @@ print("=" * 60)
 print("[실습 5] 라벨을 보지 않고 수상한 줄 찾기")
 
 # TODO ①② 흔들림 2배·3배 초과인 줄을 찾아 건수와 줄 내용을 찍으세요
-# TODO ③ 2배 초과 중 result 이상 건수와, 전체 이상의 몇 %인지 찍으세요
+for k in (2, 3):
+    far = [row for row in rows if abs(float(row[1]) - avg) > k * spread]
+    print(f"{k}배 초과 {len(far)}건")
+    for row in far:
+        print(
+            f"측정시각 {row[0]:>4}  온도 {row[1]:>7}  평균과 차이 {round(float(row[1]) - avg, 2):>7}  result={row[7]}"
+        )
 
+# TODO ③ 2배 초과 중 result 이상 건수와, 전체 이상의 몇 %인지 찍으세요
+for k in (2, 3):
+    far = [row for row in rows if abs(float(row[1]) - avg) > k * spread]
+    print(f"{k}배 초과 {len(far)}건")
+    for row in far:
+        print(
+            f"측정시각 {row[0]:>4}  온도 {row[1]:>7}  평균과 차이 {round(float(row[1]) - avg, 2):>7}  result={row[7]}"
+        )
 
 # =====================================================================
 # 실습 6 — 두 열이 같이 움직이나
@@ -361,7 +393,13 @@ print("=" * 60)
 print("[실습 6] 두 열이 같이 움직이나")
 
 # TODO ① (1존 온도, CP값) 짝을 만들어 온도 큰 순으로 세우고, 쌍 개수와 빠진 줄을 찍으세요
-# TODO ② 상위 5줄·하위 5줄과 각각의 CP값 평균을 찍으세요
+pairs = sorted(((float(row[1]), float(row[3])) for row in rows
+                if row[3] != ""), reverse=True)
+hot, cold = pairs[:5], pairs[-5:]
+print("상위 5줄:", hot)
+print("상위 5줄의 CP값 평균:", round(sum(p[1] for p in hot) / len(hot), 3))
+print("하위 5줄:", cold)
+print("하위 5줄의 CP값 평균:", round(sum(p[1] for p in cold) / len(cold), 3))
 # TODO ③ 두 평균의 차이를 찍으세요
 
 
@@ -422,6 +460,9 @@ print("=" * 60)
 print("[실습 7] 빈 칸이 섞인 열에서 평균 내기")
 
 # TODO ① 그냥 평균을 내 보고, 터지는 오류를 try / except 로 받아 찍으세요
+avg = sum(values) / len(values)
+try: avg 
+    except ValueError as e: print(type(e).__name__, "-", e)
 # TODO ② 빈 칸을 건너뛰고 평균을 내고, 개수와 평균을 같이 찍으세요
 # TODO ③ 빈 칸을 0.0 으로 채우고 평균을 내고, 개수와 평균을 같이 찍으세요
 # TODO ④ 두 평균의 차이와 검산 두 줄을 찍으세요

@@ -88,7 +88,7 @@ print("배열에 정수와 소수를 섞으면:", mixed, "/ dtype", mixed.dtype)
 # 초보자가 가장많이 내는 오류 - 대괄호를 뺴먹는것
 # np.array(1,2,3)
 
-# dtype(data type) = 그 배열이 담고 있는 자려형.
+# dtype(data type) = 그 배열이 담고 있는 자료형.
 # int64 = 정수 , float 소수
 
 
@@ -680,19 +680,51 @@ print("    NumPy      :", cur.mean())
 # 1. 토크가 100 넘는 줄을 통째로 꺼내고 몇 건인지 세세요.
 cyc = mct[:, 0]  # 사이클타임
 tmp = mct[:, 1]  # 온도
+cur = mct[:, 2]  # 전류
 rpm = mct[:, 3]  # 회전수
 tq = mct[:, 4]  # 토크
+high_tq = mct[tq > 100]
 print("=" * 60)
-print(mct[tq > 100])
-print(len(mct[tq > 100]))
+print("[실습 2-1] 토크가 100 넘는 줄")
+print(high_tq)
+print("건수:", len(high_tq))
 # 2. 그 줄들의 회전수와 전류를 전체 평균과 나란히 찍으세요.
-print(len(mct[tq > 100]))
-print(mct[tq > 100][:, 3])
-print(mct[tq > 100][:, 2])
-print(mean[tq > 100][:, 2])
+print("[실습 2-2] 회전수와 전류")
+print("전체 회전수 평균:", round(rpm.mean(), 2), " / 대상 회전수:", high_tq[:, 3])
+print("전체 전류 평균:", round(cur.mean(), 2), " / 대상 전류:", high_tq[:, 2])
 # 3. 회전수 4000 미만인 줄과 4000 이상인 줄의 토크 평균을 각각 내세요.
+slow = rpm < 4000
+fast = rpm >= 4000
+print("[실습 2-3] 회전수 구간별 토크 평균")
+print("4000 미만:", round(tq[slow].mean(), 2))
+print("4000 이상:", round(tq[fast].mean(), 2))
 # 4. 열별 평균과 행별 평균의 '개수'를 찍어 어느 쪽이 열별인지 확인하세요.
+column_mean = mct.mean(axis=0)
+row_mean = mct.mean(axis=1)
+print("[실습 2-4] 평균 개수")
+print("열별 평균 개수:", len(column_mean), " / 행별 평균 개수:", len(row_mean))
 # 5. 검산 두 줄 - 줄 수의 합, 그리고 토크 합계의 합.
+print("[실습 2-5] 검산")
+print(
+    "줄 수 합:",
+    slow.sum(),
+    "+",
+    fast.sum(),
+    "=",
+    slow.sum() + fast.sum(),
+    "/ 전체",
+    len(mct),
+)
+print(
+    "토크 합계:",
+    round(tq[slow].sum(), 2),
+    "+",
+    round(tq[fast].sum(), 2),
+    "=",
+    round(tq[slow].sum() + tq[fast].sum(), 2),
+    "/ 전체",
+    round(tq.sum(), 2),
+)
 #
 #
 #
